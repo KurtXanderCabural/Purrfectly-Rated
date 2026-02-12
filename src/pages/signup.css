@@ -1,119 +1,196 @@
 * {
-    padding: 0;
-    margin: 0;
-}
-
-.signupbody {
-    font-family: "Inter", sans-serif;
-    height: 100%;
-    background-color: #F4D3A1;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
 }
 
 a {
-    text-decoration: none;
+  text-decoration: none;
 }
 
-.signupHr {
-    border-bottom: 3px solid #cc8033;
-    width: 60px;
-    margin-bottom: 40px;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
+/* Page wrapper */
+.signupPage {
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  background-color: #f4d3a1;
+  overflow-x: hidden;
+}
+
+/* Layout: keep desktop look, fix mobile */
 .signupmain {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
 }
 
-.signupimage {
-    width: 100%;
+/* Left side image panel */
+.signupSide {
+  flex: 1;
+  background-color: rgb(182, 106, 29);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
 }
 
-
-.signupimg {
-    background-color: rgb(182, 106, 29);
-    width: 100%;
-    
+.signupSide__img {
+  width: min(520px, 90%);
+  max-height: 78vh;
+  object-fit: contain;
 }
 
-
-
+/* Right side form card */
 .signupcontent {
-    display: flex;
-    justify-content: right;
-    align-items: center;
-    flex-direction: column;
-    padding: 40px;
-    margin: 0 auto;
-    background-color: #ffffff;
-    border-radius: 8px;
-    width: 400px;
-    box-shadow: 0 0 50px -30px;
-    
+  width: 420px;
+  max-width: 92vw;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 40px 32px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 0 50px -30px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.signupClose {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.signupClose:hover {
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .signupcontent h1 {
-    font-size: 50px;
-    color: rgb(182, 106, 29);
-    margin-bottom: 10px;
+  font-size: 50px;
+  color: rgb(182, 106, 29);
+  margin-bottom: 10px;
 }
 
-
-
+.signupHr {
+  border: none;
+  border-bottom: 3px solid #cc8033;
+  width: 60px;
+  margin: 10px 0 28px;
+}
 
 .signupform {
-    width: 100%;
-    
-   
+  width: 100%;
 }
 
 .signupform input {
-    width: 90%;
-    border-radius: 10px;
-    padding: 15px;
-    border-width: 1px;
-    
+  width: 100%;
+  border-radius: 12px;
+  padding: 16px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  outline: none;
+  margin-top: 14px;
+  font-size: 16px;
 }
 
-
-
+.signupform input:focus {
+  border-color: rgba(182, 106, 29, 0.9);
+}
 
 .signup_button {
-    display: flex;
-    justify-content: center;
-    align-items: center; 
-    margin: 30px 0; 
-    
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 26px 0 10px;
+  width: 100%;
 }
 
 .signup_button button {
-    width: 100%;
-    border-radius: 10px;
-    border: none;
-    background-color: rgb(182, 106, 29);
-    color: white;
-    font-size: 20px;
-    padding: 20px;
-    cursor: pointer;
-    margin: 0;
-    
+  width: 100%;
+  border-radius: 12px;
+  border: none;
+  background-color: rgb(182, 106, 29);
+  color: white;
+  font-size: 20px;
+  padding: 18px;
+  cursor: pointer;
 }
 
-
+.signup_button button:hover {
+  opacity: 0.93;
+}
 
 .signupterms {
-    font-size: 15px;
-    display: flex;
-    justify-content: center;
-    color: rgb(182, 106, 29);
-
+  font-size: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: rgb(182, 106, 29);
+  margin-top: 8px;
 }
 
-.signupterms a span b{
-    color: rgb(182, 106, 29);
+.signupLink {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: rgb(182, 106, 29);
+  font-size: 15px;
+  padding: 0;
 }
 
-.signupterms a span{
-    color: rgb(182, 106, 29);
+.signupLink:hover {
+  text-decoration: underline;
+}
+
+/* Tablet: reduce side + card spacing */
+@media (max-width: 1024px) {
+  .signupSide__img {
+    max-height: 64vh;
+  }
+
+  .signupcontent {
+    padding: 34px 26px;
+  }
+
+  .signupcontent h1 {
+    font-size: 44px;
+  }
+}
+
+/* Mobile: stack neatly, prevent stretching/overflow */
+@media (max-width: 640px) {
+  .signupmain {
+    flex-direction: column;
+  }
+
+  .signupSide {
+    width: 100%;
+    padding: 18px 14px;
+  }
+
+  .signupSide__img {
+    width: min(340px, 85%);
+    max-height: 260px;
+  }
+
+  .signupcontent {
+    width: 92vw;
+    margin: 14px auto 22px;
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .signupcontent h1 {
+    font-size: 40px;
+  }
 }

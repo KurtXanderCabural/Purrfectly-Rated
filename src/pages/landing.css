@@ -1,3 +1,6 @@
+landing.css
+
+
 .noStyle {
     border: none;
     cursor: pointer;
@@ -404,4 +407,226 @@ img {
 .landingbody {
   min-height: 100vh;
   height: auto;
+}
+
+
+/* ===== Mobile header: right-side drawer menu ===== */
+.navRightMobile {
+  display: none; /* desktop hidden */
+  align-items: center;
+  gap: 10px;
+}
+
+.iconBtnMobile {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+.navToggle {
+  display: none; /* desktop hidden */
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px 10px;
+}
+
+.navToggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: rgb(85, 85, 85);
+  margin: 4px 0;
+  border-radius: 999px;
+}
+
+/* Drawer + overlay (mobile only) */
+.navOverlay {
+  display: none;
+}
+
+.navDrawer {
+  display: none;
+}
+
+/* Keep desktop nav intact */
+.navLinksDesktop {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  font-size: large;
+  margin: 0;
+  padding: 0;
+}
+
+.iconsDesktop {
+  display: flex;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  /* Hide desktop links/icons */
+  .navLinksDesktop,
+  .iconsDesktop {
+    display: none !important;
+  }
+
+  /* Show right controls */
+  .navRightMobile {
+    display: flex;
+  }
+
+  .navToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ensure header items align in one row */
+  .landingnav {
+    padding: 12px 14px;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+    margin: 0;
+  }
+
+  /* Overlay */
+  .navOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+    z-index: 60;
+  }
+
+  .navOverlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Drawer */
+  .navDrawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0; /* right side */
+    height: 100vh;
+    width: min(86vw, 320px);
+    background: #fff;
+    transform: translateX(110%);
+    transition: transform 220ms ease;
+    z-index: 70;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .navDrawer.is-open {
+    transform: translateX(0);
+  }
+
+  .navDrawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 16px 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .navDrawer__title {
+    font-weight: 700;
+    color: #111;
+  }
+
+  .navDrawer__close {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 8px;
+    line-height: 1;
+  }
+
+  .navDrawer__links {
+    list-style: none;
+    padding: 10px 10px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .navDrawer__links li {
+    cursor: pointer;
+    padding: 12px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #222;
+  }
+
+  .navDrawer__links li:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .navDrawer__footer {
+    margin-top: auto;
+    padding: 14px 14px 18px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .navDrawer__profile {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    color: #222;
+  }
+
+  .navDrawer__profile:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  /* Existing mobile layout tweaks */
+  .first {
+    flex-direction: column;
+    height: auto;
+    padding: 26px 0 18px;
+    text-align: center;
+  }
+
+  .intro:first-child {
+    max-width: 92%;
+    margin-left: 0;
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .first img {
+    width: 90%;
+  }
+
+  .parent--container {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .second img {
+    width: 80%;
+  }
 }
