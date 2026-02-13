@@ -1,6 +1,3 @@
-landing.css
-
-
 .noStyle {
     border: none;
     cursor: pointer;
@@ -53,15 +50,20 @@ html, body {
 
 .logo {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 10px;
     cursor: pointer;
+    min-width: 0;
 }
+
 
 .logo img {
     width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
 }
+
 
 .logo p {
     font-weight: 550;
